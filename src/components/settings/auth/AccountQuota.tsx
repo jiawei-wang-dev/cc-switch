@@ -778,11 +778,12 @@ export function workbuddyQuotaState(
   locale: string,
   display: QuotaDisplay = "left",
   planInLabel = true,
+  now = Date.now(),
 ): AccountQuotaState {
   if (!quota) return loading ? { kind: "loading" } : null;
   const credits = workbuddyCreditsLine(t, quota, locale, display);
   if (credits) {
-    const expiry = workbuddyExpiryLine(t, quota, locale);
+    const expiry = workbuddyExpiryLine(t, quota, locale, now);
     return {
       kind: "rows",
       rows: [
